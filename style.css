@@ -34,6 +34,8 @@ header li{
 }
 h1{
     font-size: 40px;
+    margin-bottom: 0px;
+    padding-bottom: 0px;
 }
 a{
     color: #d1d1d1;
@@ -85,6 +87,34 @@ a{
 .card:hover{
     transition: background-color 0.3s ease;
     background-color: #272729;
+}
+
+.btn {
+    display: inline-block;
+    background-color: var(--card-bg);
+    color: var(--text-main);
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    border: 1px solid transparent;
+}
+
+.btn:hover {
+    background-color: #273549;
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.btn-primary {
+    background-color: var(--accent);
+    color: var(--bg-color);
+}
+
+.btn-primary:hover {
+    background-color: var(--accent-hover);
+    color: var(--bg-color);
 }
 
 #conocimientos{
