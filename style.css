@@ -1,162 +1,256 @@
-@import url('https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap');
-body{
-    max-width: 800px;
-    min-width: 400px;
-    position:relative;
-    margin: auto;
-    background-color: #1a1a1e;
-    color: #d1d1d1;
-    font-family: 'Space Mono', sans-serif;
-    padding: 20px;
+/* Paleta: la terminal de Ubuntu (fondo berenjena + colores ANSI Tango) */
+:root {
+    --bg: #300a24;
+    --line: #6b3f5c;
+    --text: #eeeeec;
+    --muted: #cbb0c1;
+    --green: #8ae234;
+    --blue: #8fb8e6;
+    --yellow: #fce94f;
+    --orange: #e95420;
+
+    --mono: 'Ubuntu Mono', ui-monospace, monospace;
+    --sans: 'Ubuntu', system-ui, sans-serif;
+    --bar: 2.5rem;
+}
+
+* {
     box-sizing: border-box;
-}
-section{
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: left;
-    align-items: left;
-    margin: 40px 0;
-    padding: 20px;
-}
-
-header{
-    text-align:left ;
-    padding: 20px;
-}
-header ul{
-    list-style-type: none;
-    padding: 0;
     margin: 0;
 }
-header li{
-    display: inline;
-    margin-right: 20px;
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 1.5rem;
+    background: var(--bg);
 }
-h1{
-    font-size: 40px;
-    margin-bottom: 0px;
-    padding-bottom: 0px;
+
+body {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem calc(var(--bar) + 2rem);
+    color: var(--text);
+    font: 1rem/1.65 var(--sans);
 }
-a{
-    color: #d1d1d1;
-    text-decoration: underline;
-    text-underline-offset: 3px;
+
+section,
+footer {
+    margin-top: 5rem;
+}
+
+ul {
+    padding: 0;
+    list-style: none;
+}
+
+a {
+    color: var(--blue);
+    text-underline-offset: 4px;
     text-decoration-thickness: 1px;
 }
-.icon{
-    width: 25px;
-}
-.skill{
-    width: 50px;
-    height: 50px;
-    text-align: center;
-    padding: 20px;
-    margin: 10px;
-    background-color: #272729;
-    border-radius: 4px;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-    border: 1px solid #272729;
-}
 
-.skill:hover{
-    transition: background-color 0.3s ease;
-    background-color: #1a1a1e;
-    
-}
-
-.skills{
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-}
-
-.card{
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: left;
-    justify-content: left;
-    padding: 20px;
-    margin: 10px 0;
-    border: 1px solid #272729;
-    border-radius: 4px;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-}
-
-.card:hover{
-    transition: background-color 0.3s ease;
-    background-color: #272729;
-}
-
-.btn {
-    display: inline-block;
-    background-color: var(--card-bg);
-    color: var(--text-main);
+a:hover {
+    background: var(--blue);
+    color: var(--bg);
     text-decoration: none;
-    padding: 10px 20px;
-    border-radius: 6px;
-    font-weight: 600;
-    transition: all 0.3s ease;
-    border: 1px solid transparent;
 }
 
-.btn:hover {
-    background-color: #273549;
-    border-color: var(--accent);
-    color: var(--accent);
+a:focus-visible {
+    outline: 2px solid var(--yellow);
+    outline-offset: 3px;
 }
 
-.btn-primary {
-    background-color: var(--accent);
-    color: var(--bg-color);
+/* Botón de idioma */
+.lang {
+    float: right;
+    padding: 0.25rem 0.75rem;
+    border: 1px solid var(--blue);
+    background: none;
+    color: var(--blue);
+    font: 1.125rem/1.4 var(--mono);
+    cursor: pointer;
 }
 
-.btn-primary:hover {
-    background-color: var(--accent-hover);
-    color: var(--bg-color);
+.lang:hover { background: var(--blue); color: var(--bg); }
+
+.lang:focus-visible {
+    outline: 2px solid var(--yellow);
+    outline-offset: 3px;
 }
 
-#conocimientos{
+/* Línea de comandos */
+.prompt,
+.status,
+.stack,
+.rows,
+.links,
+table {
+    font-family: var(--mono);
+    font-size: 1.125rem;
+}
+
+.prompt { overflow-wrap: anywhere; }
+.user { color: var(--green); font-weight: 700; }
+.path { color: var(--blue); font-weight: 700; }
+
+.cursor {
+    display: inline-block;
+    width: 1ch;
+    height: 1.2em;
+    vertical-align: text-bottom;
+    background: var(--text);
+    animation: blink 1.2s steps(1) infinite;
+}
+
+/* Títulos */
+h1, h2, h3 {
+    font-family: var(--mono);
+    line-height: 1.15;
+}
+
+h1 {
+    clear: both;
+    margin-top: 1rem;
+    font-size: clamp(3rem, 12vw, 5.5rem);
+    letter-spacing: -0.03em;
+}
+
+h2 {
+    margin-top: 1rem;
+    font-size: 2.25rem;
+}
+
+h3 { font-size: 1.5rem; }
+
+.role {
+    margin-bottom: 1.5rem;
+    color: var(--yellow);
+    font: 1.5rem/1.4 var(--mono);
+}
+
+.links {
     display: flex;
     flex-wrap: wrap;
-    justify-content: left;
-    align-items: left;
-    
+    gap: 0.5rem 2rem;
+    margin-top: 1.5rem;
 }
-#conocimientos h2{
+
+article { margin-top: 2.25rem; }
+article p { margin-top: 0.5rem; }
+
+/* Proyectos */
+.status { color: var(--muted); }
+.status span { color: var(--green); }
+.stack { color: var(--muted); }
+.key { color: var(--blue); }
+.str { color: var(--green); white-space: nowrap; }
+
+/* Habilidades: salida de psql */
+table {
     width: 100%;
+    margin-top: 1.5rem;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 0.5rem 1rem;
     text-align: left;
-    margin-bottom: 10px;
+    vertical-align: top;
 }
-#conocimientos h3{
-    margin: 5px 0;
-    font-size: 20px;
-    text-decoration: underline;
-    text-underline-offset: 3px;
-    text-decoration-thickness: 1px;
+
+th { font-weight: 400; }
+th:first-child { padding-left: 0; }
+th + th, td { border-left: 1px dashed var(--line); }
+thead th { border-bottom: 1px dashed var(--line); color: var(--muted); }
+tbody th { color: var(--yellow); }
+
+.rows {
+    margin-top: 0.5rem;
+    color: var(--muted);
 }
-#conocimientos ul{
-    list-style-type: none;
-    padding: 0;
-    margin: 0;
+
+/* Formación */
+article .place { margin-top: 0.25rem; color: var(--yellow); }
+article ul { margin-top: 1rem; }
+
+article li {
+    position: relative;
+    margin-top: 0.5rem;
+    padding-left: 1.5rem;
 }
-#conocimientos li{
-    margin: 5px 0;
+
+article li::before {
+    content: '-';
+    position: absolute;
+    left: 0;
+    color: var(--green);
+    font-family: var(--mono);
 }
-#conocimientos p{
-    margin: 7px 0;
-    font-size: 16px;
+
+footer p:first-child {
+    margin-bottom: 1.5rem;
+    color: var(--muted);
 }
-#conocimientos div{
-    width: 100%;
+
+/* Barra tmux */
+.tmux {
+    position: fixed;
+    inset: auto 0 0;
     display: flex;
-    flex-direction: column;
-    align-items: left;
-    justify-content: left;
-    padding: 20px 10px;
-    padding-right: 40px;
-    
+    align-items: stretch;
+    height: var(--bar);
+    padding: 0 0.5rem;
+    background: var(--orange);
+    color: var(--bg);
+    font: 700 1.0625rem/var(--bar) var(--mono);
 }
 
+.tmux .session { padding: 0 0.75rem; }
 
+.tmux a {
+    padding: 0 0.75rem;
+    color: inherit;
+    text-decoration: none;
+}
+
+.tmux a:hover { background: var(--bg); color: var(--text); }
+.tmux a:focus-visible { outline-color: var(--bg); outline-offset: -4px; }
+
+@keyframes blink { 50% { opacity: 0; } }
+@keyframes type { from { width: 0; } }
+@keyframes show { from { visibility: hidden; } }
+
+/* Única animación de entrada: se tipea whoami y aparece la salida */
+@media (prefers-reduced-motion: no-preference) {
+    .typed {
+        display: inline-block;
+        width: 6ch;
+        overflow: hidden;
+        vertical-align: bottom;
+        white-space: nowrap;
+        animation: type 0.6s steps(6) 0.3s backwards;
+    }
+
+    .output { animation: show 0.01s 1s backwards; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .cursor { animation: none; }
+}
+
+@media (max-width: 600px) {
+    body { padding-top: 1.5rem; padding-inline: 1.25rem; }
+    section, footer { margin-top: 4rem; }
+    .lang { padding-inline: 0.4rem; }
+
+    .tmux { justify-content: space-between; padding: 0; font-size: min(1rem, 4.4vw); }
+    .tmux .session, .tmux a span:not(.label) { display: none; }
+    .tmux a { padding: 0 clamp(0.25rem, 2vw, 0.75rem); }
+
+    /* La tabla se apila: área arriba, tecnologías abajo */
+    thead { display: none; }
+    tbody tr, tbody th, tbody td { display: block; }
+    tbody th { padding: 0.75rem 0 0; }
+    tbody td { padding: 0 0 0.75rem; border-left: 0; border-bottom: 1px dashed var(--line); }
+}
